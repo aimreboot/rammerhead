@@ -476,7 +476,8 @@ class RammerheadProxy extends Proxy {
         // hammerhead's routing does not support websockets. Allowing it
         // will result in an error thrown
         if (isRoute && isWebsocket) {
-            httpResponse.badRequest(this.logger, req, res, ip, 'Rejected unsupported websocket request');
+            // res is the raw upgrade socket here, so it has no writeHead
+            res.end('HTTP/1.1 400 Bad Request\r\nConnection: close\r\nContent-Length: 0\r\n\r\n');
             return;
         }
 
