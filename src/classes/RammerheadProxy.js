@@ -710,3 +710,10 @@ class RammerheadProxy extends Proxy {
 }
 
 module.exports = RammerheadProxy;
+stage = isRoute ? 'route handler' : 'hammerhead pipeline';
+        // hammerhead's routing does not support websockets. Allowing it
+        // will result in an error thrown
+        if (isRoute && isWebsocket) {
+            httpResponse.badRequest(this.logger, req, res, ip, 'Rejected unsupported websocket request');
+            return;
+        }
